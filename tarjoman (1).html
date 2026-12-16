@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d18">
+  <title>ترجمان | مترجم فارسی به انگلیسی</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+    :root{--bg:#080d18;--panel:#101a2b;--panel2:#0b1423;--cyan:#39e7ff;--purple:#9b6bff;--text:#eaf6ff;--muted:#8ca2b8;--line:#20334a}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;font-family:'Vazirmatn',Tahoma,sans-serif;background:radial-gradient(ellipse at 15% 10%,#14264a 0,transparent 36%),radial-gradient(ellipse at 90% 85%,#251448 0,transparent 35%),var(--bg);color:var(--text);display:flex;align-items:center;justify-content:center;padding:24px}
+    .shell{width:min(920px,100%)}
+    header{text-align:center;margin-bottom:28px}
+    .logo{width:58px;height:58px;margin:0 auto 13px;border:1px solid #3deaff88;border-radius:18px;display:grid;place-items:center;color:var(--cyan);font-size:27px;box-shadow:0 0 28px #39e7ff22;background:#0c1c2b}
+    h1{font-size:clamp(27px,5vw,40px);margin:0;font-weight:800;letter-spacing:-1px}
+    h1 span{color:var(--cyan);text-shadow:0 0 22px #39e7ff55}
+    .sub{color:var(--muted);margin:7px 0 0;font-size:14px}
+    .card{background:linear-gradient(145deg,#111d30ee,#0b1422f2);border:1px solid var(--line);border-radius:23px;padding:clamp(17px,4vw,30px);box-shadow:0 24px 80px #0008;backdrop-filter:blur(12px)}
+    .languages{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:20px;color:#dcecff;font-size:14px}
+    .lang{border:1px solid #28445d;background:#0c1929;padding:9px 17px;border-radius:12px}
+    .swap{width:38px;height:38px;border:1px solid #286078;border-radius:50%;background:#102638;color:var(--cyan);font-size:23px;line-height:1;transition:.2s}
+    .swap:hover{background:#173a50;transform:rotate(180deg);box-shadow:0 0 18px #39e7ff33}
+    .workspace{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .pane{background:var(--panel2);border:1px solid var(--line);border-radius:16px;overflow:hidden;min-width:0}
+    .pane-head{padding:12px 15px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}
+    textarea{width:100%;height:220px;resize:vertical;border:0;outline:0;background:transparent;color:var(--text);padding:17px;font:16px/2 'Vazirmatn',Tahoma,sans-serif}
+    textarea::placeholder{color:#60758c}
+    #output{direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;min-height:220px;padding:17px;color:#d9faff;font:16px/1.8 'Vazirmatn',Tahoma,sans-serif}
+    .pane-foot{padding:9px 14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;color:#6f879e;font-size:11px;min-height:39px}
+    button{font-family:inherit;cursor:pointer;border:0}
+    .mini{background:transparent;color:var(--cyan);font-size:12px;padding:4px 7px}
+    .actions{display:flex;gap:10px;margin-top:18px}
+    .translate{flex:1;padding:14px 18px;border-radius:13px;background:linear-gradient(100deg,#22c9e8,#7b67ff);color:#07111c;font-size:15px;font-weight:800;box-shadow:0 8px 28px #3bdfff26;transition:.2s}
+    .translate:hover{filter:brightness(1.1);transform:translateY(-1px)}
+    .translate:disabled{opacity:.6;cursor:wait;transform:none}
+    .clear{padding:12px 18px;border:1px solid var(--line);border-radius:13px;background:#142238;color:#c5d8e9}
+    #status{min-height:24px;text-align:center;color:var(--muted);font-size:12px;margin-top:12px}
+    footer{text-align:center;color:#60758c;font-size:11px;margin-top:18px}
+    footer strong{color:#9bb5ce;font-weight:600}
+    .glow{color:var(--cyan)}
+    @media(max-width:650px){body{padding:16px}.workspace{grid-template-columns:1fr}.pane textarea{height:155px}#output{min-height:155px}.languages{gap:7px}.lang{padding:8px 12px}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="logo">文</div>
+      <h1><span>ترجمان</span> / TARJOMAN</h1>
+      <p class="sub">مترجم هوشمند فارسی به انگلیسی</p>
+    </header>
+
+    <section class="card">
+      <div class="languages">
+        <span class="lang" id="sourceLang">🇮🇷 فارسی</span>
+        <button class="swap" id="swap" type="button" aria-label="جابجایی زبان‌ها" title="جابجایی زبان‌ها">⇄</button>
+        <span class="lang" id="targetLang">🇬🇧 English</span>
+      </div>
+
+      <div class="workspace">
+        <section class="pane">
+          <div class="pane-head"><span>متن فارسی</span><span>ورودی</span></div>
+          <textarea id="source" placeholder="متن فارسی خود را اینجا بنویسید..." maxlength="5000"></textarea>
+          <div class="pane-foot"><span id="count">۰ / ۵۰۰۰</span><button class="mini" id="clearInput">پاک کردن متن</button></div>
+        </section>
+        <section class="pane">
+          <div class="pane-head"><span>English translation</span><span class="glow">خروجی</span></div>
+          <div id="output" aria-live="polite">ترجمه شما اینجا نمایش داده می‌شود...</div>
+          <div class="pane-foot"><span>Persian → English</span><button class="mini" id="copy" disabled>کپی ترجمه</button></div>
+        </section>
+      </div>
+
+      <div class="actions">
+        <button class="translate" id="translate">✦ ترجمه کن</button>
+        <button class="clear" id="reset">بازنشانی</button>
+      </div>
+      <div id="status" role="status">برای ترجمه، متن فارسی را وارد کنید.</div>
+    </section>
+    <footer>طراحی و توسعه: <strong>یاسین واحدی</strong> · TARJOMAN v1.0</footer>
+  </main>
+
+<script>
+  const source = document.getElementById('source');
+  const output = document.getElementById('output');
+  const translateBtn = document.getElementById('translate');
+  const status = document.getElementById('status');
+  const copyBtn = document.getElementById('copy');
+  const count = document.getElementById('count');
+  const sourceLang = document.getElementById('sourceLang');
+  const targetLang = document.getElementById('targetLang');
+  let direction = 'fa|en';
+
+  document.getElementById('swap').addEventListener('click', () => {
+    direction = direction === 'fa|en' ? 'en|fa' : 'fa|en';
+    const faToEn = direction === 'fa|en';
+    sourceLang.textContent = faToEn ? '🇮🇷 فارسی' : '🇬🇧 English';
+    targetLang.textContent = faToEn ? '🇬🇧 English' : '🇮🇷 فارسی';
+    source.placeholder = faToEn ? 'متن فارسی خود را اینجا بنویسید...' : 'Type your English text here...';
+    source.dir = faToEn ? 'rtl' : 'ltr';
+    source.style.textAlign = faToEn ? 'right' : 'left';
+    document.querySelector('.pane-head span').textContent = faToEn ? 'متن فارسی' : 'English text';
+    document.querySelectorAll('.pane-head')[1].firstElementChild.textContent = faToEn ? 'English translation' : 'ترجمه فارسی';
+    document.querySelectorAll('.pane-foot')[1].firstElementChild.textContent = faToEn ? 'Persian → English' : 'English → Persian';
+    output.dir = faToEn ? 'ltr' : 'rtl';
+    output.style.textAlign = faToEn ? 'left' : 'right';
+    output.textContent = faToEn ? 'ترجمه شما اینجا نمایش داده می‌شود...' : 'Your translation will appear here...';
+    status.textContent = faToEn ? 'حالت ترجمه فارسی به انگلیسی فعال شد.' : 'English to Persian translation is now active.';
+    copyBtn.disabled = true;
+  });
+
+  const toPersianDigits = value => String(value).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+  source.addEventListener('input', () => count.textContent = `${toPersianDigits(source.value.length)} / ۵۰۰۰`);
+
+  async function translateText() {
+    const text = source.value.trim();
+    if (!text) {
+      status.textContent = '⚠️ لطفاً ابتدا متن فارسی را وارد کنید.';
+      source.focus();
+      return;
+    }
+    translateBtn.disabled = true;
+    translateBtn.textContent = 'در حال ترجمه...';
+    status.textContent = 'در حال ارتباط با سرویس ترجمه؛ لطفاً صبر کنید.';
+    output.textContent = 'Translating...';
+    copyBtn.disabled = true;
+
+    try {
+      const url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(text) + '&langpair=' + direction;
+      const response = await fetch(url);
+      if (!response.ok) throw new Error('network');
+      const data = await response.json();
+      const result = data?.responseData?.translatedText;
+      if (!result || data.responseStatus !== 200) throw new Error(data?.responseDetails || 'translation');
+      output.textContent = decodeHtml(result);
+      copyBtn.disabled = false;
+      status.textContent = direction === 'fa|en' ? '✓ ترجمه با موفقیت انجام شد.' : '✓ Translation completed successfully.';
+    } catch (error) {
+      output.textContent = 'ترجمه انجام نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید.';
+      status.textContent = 'خطا در دریافت ترجمه؛ ممکن است سرویس موقتاً در دسترس نباشد.';
+    } finally {
+      translateBtn.disabled = false;
+      translateBtn.textContent = '✦ ترجمه کن';
+    }
+  }
+
+  function decodeHtml(value) {
+    const el = document.createElement('textarea');
+    el.innerHTML = value;
+    return el.value;
+  }
+
+  translateBtn.addEventListener('click', translateText);
+  source.addEventListener('keydown', event => {
+    if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') translateText();
+  });
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(output.textContent);
+      status.textContent = '✓ ترجمه کپی شد.';
+    } catch {
+      status.textContent = 'امکان کپی خودکار وجود ندارد؛ متن را دستی انتخاب کنید.';
+    }
+  });
+  document.getElementById('clearInput').addEventListener('click', () => {
+    source.value = '';
+    count.textContent = '۰ / ۵۰۰۰';
+    source.focus();
+  });
+  document.getElementById('reset').addEventListener('click', () => {
+    source.value = '';
+    output.textContent = 'ترجمه شما اینجا نمایش داده می‌شود...';
+    count.textContent = '۰ / ۵۰۰۰';
+    copyBtn.disabled = true;
+    status.textContent = 'برای ترجمه، متن فارسی را وارد کنید.';
+  });
+</script>
+</body>
+</html>
